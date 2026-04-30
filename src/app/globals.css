@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background: theme("colors.paper");
+    color: theme("colors.charcoal");
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: theme("fontFamily.sans");
+    font-feature-settings: "tnum", "ss01";
+  }
+
+  .font-mono, code, kbd, samp, pre {
+    font-feature-settings: "tnum", "zero";
+  }
+
+  em, i, .italic {
+    font-style: italic;
+    font-synthesis: none;
+  }
+}
+
+@layer components {
+  .nk-rule        { @apply border-0 border-t border-rule; }
+  .nk-rule-strong { @apply border-0 border-t border-rule-2; }
+
+  .nk-sec-bar { @apply flex items-center gap-3 my-6; }
+  .nk-sec-bar > .line { @apply flex-1 h-px bg-rule; }
+  .nk-sec-bar > .num  { @apply font-mono text-meta-mono text-sepia tracking-[0.05em]; }
+
+  .nk-btn {
+    @apply inline-flex items-center justify-center gap-2
+           font-sans text-[15px] font-medium
+           rounded-btn border border-rule-2 bg-paper text-charcoal
+           px-[18px] py-[14px] transition-colors;
+  }
+  .nk-btn:hover { @apply bg-paper-3; }
+  .nk-btn-primary {
+    @apply bg-teal text-paper border-teal-deep;
+  }
+  .nk-btn-primary:hover { @apply bg-teal-deep; }
+  .nk-btn-block { @apply w-full px-[18px] py-4 text-[15px]; }
+}
+
+/* ── A4 page styles (laporan route) ─────────────────────────────────── */
+@layer components {
+  .a4 {
+    width: 794px;
+    height: 1123px;
+    background: #F7F2E8;
+    border: 1px solid theme("colors.rule-2");
+    position: relative;
+    overflow: hidden;
+    font-family: theme("fontFamily.sans");
+    color: theme("colors.charcoal");
+    margin: 24px auto;
+  }
+
+  .a4 .spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 96px;
+    border-right: 1px solid theme("colors.rule");
+    padding: 56px 0 48px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .a4 .body-col {
+    position: absolute;
+    left: 132px;
+    right: 60px;
+    top: 80px;
+    bottom: 64px;
+    overflow: hidden;
+  }
+
+  .a4 .secnum {
+    font-family: theme("fontFamily.mono");
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: theme("colors.sepia");
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: flex-start;
+  }
+
+  .a4 .seclabel {
+    font-family: theme("fontFamily.sans");
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: theme("colors.sepia");
+  }
+
+  .a4 .pagemark {
+    font-family: theme("fontFamily.mono");
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: theme("colors.sepia");
+  }
+}
+
+/* ── Print mode (Cmd+P) ────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .report-root,
+  .report-root * {
+    visibility: visible;
+  }
+
+  .report-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .a4 {
+    width: 210mm;
+    height: 297mm;
+    max-height: 297mm;
+    overflow: hidden;
+    border: none;
+    margin: 0;
+    page-break-after: always;
+    page-break-inside: avoid;
+    background: #F7F2E8;
+  }
+
+  .a4:first-of-type {
+    page-break-before: avoid;
+  }
+
+  .a4:last-of-type {
+    page-break-after: avoid;
+  }
+
+  .a4 .spine {
+    width: 25mm;
+    height: 297mm;
+    max-height: 297mm;
+    padding: 16mm 0 14mm 7mm;
+    overflow: hidden;
+  }
+
+  .a4 .body-col {
+    left: 35mm;
+    right: 16mm;
+    top: 18mm;
+    bottom: 14mm;
+  }
+
+  .a4 .text-h1-cover {
+    font-size: 64px !important;
+    line-height: 1.04 !important;
+  }
+
+  .a4 .bukti-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .nk-stamp,
+  .a4 {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+}
